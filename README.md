@@ -107,9 +107,45 @@ php artisan hisoft:copilot --inertia
 
 This creates `.github/copilot-instructions.md` which GitHub Copilot automatically reads to understand project conventions.
 
+### Google Deepmind Antigravity
+
+Install Antigravity instructions to guide AI-assisted development:
+
+**For API projects:**
+
+```bash
+php artisan hisoft:antigravity --api
+```
+
+**For Inertia projects:**
+
+```bash
+php artisan hisoft:antigravity --inertia
+```
+
+This creates `.antigravity.md` which Google Deepmind Antigravity automatically reads to understand project conventions.
+
+### Anthropic Claude
+
+Install Claude instructions to guide AI-assisted development:
+
+**For API projects:**
+
+```bash
+php artisan hisoft:claude --api
+```
+
+**For Inertia projects:**
+
+```bash
+php artisan hisoft:claude --inertia
+```
+
+This creates `.claude.md` which Anthropic Claude automatically reads to understand project conventions.
+
 ### Shared Options
 
-Both commands support the following options:
+All commands support the following options:
 - `--api` - Install for API projects (PHP only)
 - `--inertia` - Install for Inertia projects (PHP + Vue/React)
 - `--force` - Overwrite existing file without confirmation

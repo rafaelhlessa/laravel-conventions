@@ -2,6 +2,8 @@
 
 namespace Hisoft\Conventions;
 
+use Hisoft\Conventions\Commands\AntigravitySetupCommand;
+use Hisoft\Conventions\Commands\ClaudeSetupCommand;
 use Hisoft\Conventions\Commands\CopilotSetupCommand;
 use Hisoft\Conventions\Commands\CursorSetupCommand;
 use Illuminate\Support\Facades\File;
@@ -39,6 +41,8 @@ class ConventionsServiceProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->commands([
+                AntigravitySetupCommand::class,
+                ClaudeSetupCommand::class,
                 CopilotSetupCommand::class,
                 CursorSetupCommand::class,
             ]);

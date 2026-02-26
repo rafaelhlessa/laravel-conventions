@@ -2,6 +2,7 @@
 
 namespace Hisoft\Conventions;
 
+use Hisoft\Conventions\Commands\ClaudeSetupCommand;
 use Hisoft\Conventions\Commands\CopilotSetupCommand;
 use Hisoft\Conventions\Commands\CursorSetupCommand;
 use Illuminate\Support\Facades\File;
@@ -21,6 +22,7 @@ use Illuminate\Support\ServiceProvider;
  * Optionally, for IDE integration:
  * - `php artisan hisoft:cursor` (Cursor IDE)
  * - `php artisan hisoft:copilot` (GitHub Copilot)
+ * - `php artisan hisoft:claude` (Claude Code CLI)
  *
  * @package Hisoft\Conventions
  */
@@ -39,6 +41,7 @@ class ConventionsServiceProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->commands([
+                ClaudeSetupCommand::class,
                 CopilotSetupCommand::class,
                 CursorSetupCommand::class,
             ]);

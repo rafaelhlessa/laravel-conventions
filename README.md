@@ -107,9 +107,43 @@ php artisan hisoft:copilot --inertia
 
 This creates `.github/copilot-instructions.md` which GitHub Copilot automatically reads to understand project conventions.
 
+### Claude Code CLI
+
+Install `CLAUDE.md` and `.claude/settings.json` so Claude Code CLI automatically loads your conventions on every session:
+
+**For API projects:**
+
+```bash
+php artisan hisoft:claude --api
+```
+
+**For Inertia projects:**
+
+```bash
+php artisan hisoft:claude --inertia
+```
+
+This creates:
+- `CLAUDE.md` at the project root — with all conventions **embedded directly** in the file, read by Claude Code automatically on startup
+- `.claude/settings.json` — permissions (allow/deny) and PostToolUse hooks
+
+**Permissions configured automatically:**
+
+| | API | Inertia |
+|--|-----|---------|
+| `php artisan *`, `composer *` | ✅ | ✅ |
+| `pest`, `phpstan`, `pint` | ✅ | ✅ |
+| `git status/diff/log/branch/add/commit` | ✅ | ✅ |
+| `npm run *`, `npx prettier *`, `npx tsc *` | ❌ | ✅ |
+| Read `.env*`, `git push *`, `migrate:fresh` | 🚫 | 🚫 |
+
+**PostToolUse hooks (automatic formatting on every edit):**
+- PHP: runs `pint` on every edited PHP file
+- Inertia: also runs `prettier` on every edited Vue/TS/JS file
+
 ### Shared Options
 
-Both commands support the following options:
+All three commands (`hisoft:cursor`, `hisoft:copilot`, `hisoft:claude`) support:
 - `--api` - Install for API projects (PHP only)
 - `--inertia` - Install for Inertia projects (PHP + Vue/React)
 - `--force` - Overwrite existing file without confirmation
